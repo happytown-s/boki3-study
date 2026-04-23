@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# Boki 3 Study
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> 日商簿記3級試験対策 Webアプリ。全200問をカテゴリ別に学習できるドリル・模試・復習ツール。
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- ドリルモード: カテゴリ別または全問をシャッフル出題
+- 模擬試験: 20問ランダム抽出の本番シミュレーション
+- 間違い復習: 誤答問題の自動記録と重点復習
+- 統計表示: カテゴリ別正答率と全体の学習進捗を記録
+- シャッフルON/OFF切り替え
+- 進捗のローカルストレージ保存
 
-## React Compiler
+## Contents
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Quiz (日商簿記3級)
 
-## Expanding the ESLint configuration
+全200問、6カテゴリ:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| カテゴリ | 問題数 |
+|---|---|
+| Knowledge (総合知識) | 73問 |
+| Sho-mondai (小問) | 30問 |
+| Account Transfer (仕訳) | 25問 |
+| Financial Statements (財務諸表) | 25問 |
+| Trial Balance (試算表) | 24問 |
+| Inventory Methods (棚卸評価) | 23問 |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### クイズモード
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Drill: カテゴリ選択 -> 全問またはシャッフルで出題
+- Exam: ランダム20問の模擬試験
+- Review: 間違えた問題のみを復習
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Tech Stack
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- React + TypeScript + Vite
+- Tailwind CSS v4
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Usage
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Clone the repository
+2. `npm install`
+3. `npm run dev`
+4. Open http://localhost:5173
+
+## Deployment
+
+- Deploy to Vercel: Import repository -> Deploy
+
+## License
+
+MIT
